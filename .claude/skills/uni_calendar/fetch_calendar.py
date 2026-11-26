@@ -5,14 +5,15 @@ The feed URL is read from UNI_CALENDAR_URL in the project's .env file
 rooster.hr.nl) offer an iCal / "subscribe" link that works here.
 
 Usage:
-    python Skills/uni_calendar/fetch_calendar.py               # tomorrow
-    python Skills/uni_calendar/fetch_calendar.py --today
-    python Skills/uni_calendar/fetch_calendar.py --date 2026-12-01
-    python Skills/uni_calendar/fetch_calendar.py --days 7      # next 7 days from today
-    python Skills/uni_calendar/fetch_calendar.py --json
+    python .claude/skills/uni_calendar/fetch_calendar.py               # tomorrow
+    python .claude/skills/uni_calendar/fetch_calendar.py --today
+    python .claude/skills/uni_calendar/fetch_calendar.py --date 2026-12-01
+    python .claude/skills/uni_calendar/fetch_calendar.py --days 7      # next 7 days from today
+    python .claude/skills/uni_calendar/fetch_calendar.py --json
 
 Other scripts can import it:
-    from Skills.uni_calendar.fetch_calendar import get_events
+    sys.path.insert(0, ".claude/skills/uni_calendar")  # .claude isn't an importable package
+    from fetch_calendar import get_events
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ import recurring_ical_events
 
 TZ = ZoneInfo("Europe/Amsterdam")
 SKILL_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SKILL_DIR.parent.parent
+PROJECT_ROOT = SKILL_DIR.parents[2]  # .claude/skills/<name>/ -> project root
 CACHE_FILE = SKILL_DIR / "cache" / "calendar.ics"
 
 

@@ -5,17 +5,17 @@ description: Today's grocery deals at the main Rotterdam supermarkets (Albert He
 
 # Groceries: today's supermarket deals
 
-Script: `Skills/groceries/fetch_deals.py` (run from the project root, `C:\Users\PC\Desktop\Day-organizer`).
+Script: `.claude/skills/groceries/fetch_deals.py` (run from the project root, `C:\Users\PC\Desktop\Day-organizer`).
 
 ## Answering a deals question
 
 1. Pick the command:
    - General question ("what deals are there?"):
-     `python Skills/groceries/fetch_deals.py --json`
+     `python .claude/skills/groceries/fetch_deals.py --json`
    - Specific product ("is chicken on sale?"): search in **Dutch**, since product names are Dutch —
      chicken → `kip`, beef → `rund`, minced meat → `gehakt`, cheese → `kaas`, apples → `appel`,
      milk → `melk`, coffee → `koffie`, bread → `brood`, eggs → `eieren`, fish → `vis`, beer → `bier`.
-     `python Skills/groceries/fetch_deals.py --search kip`
+     `python .claude/skills/groceries/fetch_deals.py --search kip`
    - Only some stores: add `--store ah,jumbo,lidl,aldi` (any subset).
 2. Results are cached per day; the first run of the day takes a few seconds.
 3. Reply with a **short, useful summary**, not the raw list (there are ~600 deals):
@@ -40,8 +40,8 @@ The script never crashes because of one store; it reports the problem at the end
 ### Repair procedure
 
 1. Tell the user in one line that e.g. Jumbo's site changed and you're fixing the scraper.
-2. Read the error block: it gives the `scraper` file (e.g. `Skills/groceries/stores/jumbo.py`),
-   the page `url`, and a `snapshot` (saved HTML in `Skills/groceries/cache/debug/`).
+2. Read the error block: it gives the `scraper` file (e.g. `.claude/skills/groceries/stores/jumbo.py`),
+   the page `url`, and a `snapshot` (saved HTML in `.claude/skills/groceries/cache/debug/`).
 3. Investigate the snapshot with Python (it's large — never print it whole): look for embedded
    JSON (`__NEXT_DATA__`, `__NUXT_DATA__`, `self.__next_f.push`, `application/ld+json`,
    `data-*` attributes) and search for a product name or price you can see in the page.
@@ -49,7 +49,7 @@ The script never crashes because of one store; it reports the problem at the end
    chain's current public offers page and update `URL`.
 4. Edit **only that store's scraper**. Keep `fetch() -> list[Deal]` and the `Deal` fields the same,
    and keep the final `return require_deals(deals, "<Store>")` check.
-5. Re-test: `python Skills/groceries/fetch_deals.py --store <key> --refresh`. It must exit 0 and
+5. Re-test: `python .claude/skills/groceries/fetch_deals.py --store <key> --refresh`. It must exit 0 and
    the deals must look right (sensible titles, prices, dates). Iterate until they do.
 6. Then answer the user's original question, and say briefly what changed and that it's fixed.
 

@@ -4,14 +4,15 @@ Supported: Albert Heijn, Jumbo, Lidl, Aldi. Deals come from each chain's public
 offers page. Results are cached per day, so repeat runs are instant.
 
 Usage:
-    python Skills/groceries/fetch_deals.py                   # all stores, today
-    python Skills/groceries/fetch_deals.py --search kip      # only deals matching "kip"
-    python Skills/groceries/fetch_deals.py --store ah,lidl   # only some stores
-    python Skills/groceries/fetch_deals.py --json            # machine-readable
-    python Skills/groceries/fetch_deals.py --refresh         # ignore today's cache
+    python .claude/skills/groceries/fetch_deals.py                   # all stores, today
+    python .claude/skills/groceries/fetch_deals.py --search kip      # only deals matching "kip"
+    python .claude/skills/groceries/fetch_deals.py --store ah,lidl   # only some stores
+    python .claude/skills/groceries/fetch_deals.py --json            # machine-readable
+    python .claude/skills/groceries/fetch_deals.py --refresh         # ignore today's cache
 
 Other scripts can import it:
-    from Skills.groceries.fetch_deals import get_deals
+    sys.path.insert(0, ".claude/skills/groceries")  # .claude isn't an importable package
+    from fetch_deals import get_deals
     deals, errors = get_deals(search="kip")
 
 If a store's page layout changes, the run prints a "!! REPAIR NEEDED" block
