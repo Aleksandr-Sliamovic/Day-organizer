@@ -13,6 +13,7 @@ automatically. When a request matches a skill, read its
 |---|---|
 | `.claude/skills/groceries/` | Grocery / food / supermarket deals and discounts today (AH, Jumbo, Lidl, Aldi) |
 | `.claude/skills/uni_calendar/` | My EUR lectures and timetable (`fetch_calendar.py`) |
+| `.claude/skills/uni_info/` | EUR rules and info: tuition fees, registration, exams, resits, BSA, TERs, graduation (eur.nl; my.eur.nl via browser) |
 | `.claude/skills/transport/` | Public transport disruptions / changes in Rotterdam today (RET, NS) |
 
 ## Conventions
