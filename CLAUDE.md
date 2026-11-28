@@ -15,6 +15,7 @@ automatically. When a request matches a skill, read its
 | `.claude/skills/uni_calendar/` | My EUR lectures and timetable (`fetch_calendar.py`) |
 | `.claude/skills/uni_info/` | EUR rules and info: tuition fees, registration, exams, resits, BSA, TERs, graduation (eur.nl; my.eur.nl via browser) |
 | `.claude/skills/transport/` | Public transport disruptions / changes in Rotterdam today (RET, NS) |
+| `.claude/skills/travel/` | Trips between cities: flights (Kiwi.com, Google Flights, Skyscanner), buses/carpool (FlixBus, BlaBlaCar), trains (Eurostar, NS) |
 
 ## Conventions
 

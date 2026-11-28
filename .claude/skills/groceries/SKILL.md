@@ -1,7 +1,14 @@
 ---
 name: groceries
-description: Today's grocery deals at the main Rotterdam supermarkets (Albert Heijn, Jumbo, Lidl, Aldi). Use whenever the user asks about food or grocery deals, supermarket discounts, offers, sales, bonus, "aanbiedingen", what's cheap or on sale, or where to buy a product cheaply — e.g. "What food deals are available?", "Grocery deals", "Supermarket discounts", "Is chicken on sale anywhere?", "Welke aanbiedingen zijn er?". Also repairs a store's scraper when its website layout changes.
+description: Today's grocery deals from the main Rotterdam's supermarkets.
 ---
+
+# Function
+This skill provides today's grocery deals from the main Rotterdams's supermarkets(Albert Heijn, Jumbo, Lidl, Aldi)
+
+## When
+
+On request: "Groceries", "Food deals", similar.
 
 # Groceries: today's supermarket deals
 
