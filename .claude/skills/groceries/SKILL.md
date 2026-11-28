@@ -6,10 +6,6 @@ description: Today's grocery deals from the main Rotterdam's supermarkets.
 # Function
 This skill provides today's grocery deals from the main Rotterdams's supermarkets(Albert Heijn, Jumbo, Lidl, Aldi)
 
-## When
-
-On request: "Groceries", "Food deals", similar.
-
 # Groceries: today's supermarket deals
 
 Script: `.claude/skills/groceries/fetch_deals.py` (run from the project root, `C:\Users\PC\Desktop\Day-organizer`).
