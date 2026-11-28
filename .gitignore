@@ -2,3 +2,48 @@
 __pycache__/
 .claude/skills/*/cache/
 .claude/settings.local.json
+
+# --- Secrets and personal data: never commit ---
+
+# Env files (the template stays tracked)
+.env.*
+!.env.example
+
+# Keys, certificates, credentials, login sessions
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+token*.json
+cookies*.txt
+cookies*.json
+storage_state*.json
+
+# Calendar exports (timetable, locations, names)
+*.ics
+*.ical
+
+# Any cache folder, wherever it lives
+cache/
+
+# Personal Claude Code files
+CLAUDE.local.md
+.claude/*.local.json
+.claude/worktrees/
+
+# Local databases, logs and backups
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.bak
+
+# Python virtual environments and editor / OS files
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
