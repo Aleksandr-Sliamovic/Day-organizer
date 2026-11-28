@@ -1,6 +1,6 @@
 ---
 name: travel
-description: Find and compare trips between cities - flights (Kiwi.com, Google Flights, Skyscanner), buses and carpools (FlixBus, BlaBlaCar) and trains (Eurostar, NS International, NS). Use whenever the user wants to travel somewhere or asks for tickets, fares or travel options, e.g. "Flights to Barcelona on 18 December", "Cheapest way to Paris next weekend", "Bus to Berlin", "How do I get to Brussels on Friday?", "Train to London and back", "Goedkope vluchten naar Rome". Not for disruptions on local public transport in Rotterdam (use transport).
+description: Finds and compares plane, bus and trains tickets.
 ---
 
 # Travel: flights, buses, trains
@@ -21,9 +21,10 @@ Script: `.claude/skills/travel/search_trips.py` (run from the project root,
 
 ## Answering
 
-1. Work out **from** (default Rotterdam), **to**, **date**, one-way/return, passengers. Resolve
-   "next Friday" etc. from today's date. If the date is missing, ask; don't guess.
-   One-way unless the user mentions coming back.
+1. Default origin: Rotterdam. 
+   Always ask for the type of the ticket one way/return.
+   Always ask for the date of the trip.
+   Always ask for a preffered time of leaving.
 2. Run the script:
    `python .claude/skills/travel/search_trips.py "<city>" --date YYYY-MM-DD [--return YYYY-MM-DD] --json`
    - Only some modes: `--mode flight`, `--mode bus,train`. Inside the Netherlands: `--mode train,bus`.
