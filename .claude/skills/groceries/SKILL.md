@@ -19,17 +19,12 @@ Script: `.claude/skills/groceries/fetch_deals.py` (run from the project root, `C
 1. Pick the command:
    - General question ("what deals are there?"):
      `python .claude/skills/groceries/fetch_deals.py --json`
-   - Specific product ("is chicken on sale?"): search in **Dutch**, since product names are Dutch —
-     chicken → `kip`, beef → `rund`, minced meat → `gehakt`, cheese → `kaas`, apples → `appel`,
-     milk → `melk`, coffee → `koffie`, bread → `brood`, eggs → `eieren`, fish → `vis`, beer → `bier`.
+   - Specific product ("is chicken on sale?"): search in Dutch.
      `python .claude/skills/groceries/fetch_deals.py --search kip`
    - Only some stores: add `--store ah,jumbo,lidl,aldi` (any subset).
 2. Results are cached per day; the first run of the day takes a few seconds.
-3. Reply with a **short, useful summary**, not the raw list (there are ~600 deals):
-   - For a general question: group the best food deals by type (fruit & veg, meat & fish, dairy,
-     bread, pantry, drinks, snacks), naming store + price/deal. Prefer real staples and big
-     discounts (1+1 gratis, 2e halve prijs, 25–50% off, clear "was €X" drops). Skip non-food
-     (plants, drugstore, household) unless asked.
+3. Reply with a short, useful summary:
+   - For a general question: group the best food deals by type (fruit & veg, meat, fish, etc), naming store + price/deal. Prefer real staples and big discounts (1+1 gratis, 2e halve prijs, 25–50% off, clear "was €X" drops). Skip non-food (plants, drugstore, household) unless asked.
    - For a product: list every match, cheapest/best first, with store, deal, size and end date.
    - Mark Lidl Plus / app-only prices as such. Mention when deals end ("t/m" date).
    - Offer to search for something specific.
